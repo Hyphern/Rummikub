@@ -252,7 +252,7 @@ class Tournament:
                 break
             
             # Agent selects action
-            action = agent.select_action(obs, valid_actions)
+            action = agent.select_actions(obs, valid_actions)
             
             # Execute action
             next_obs, reward, done, info = self.env.step(action)
@@ -555,5 +555,5 @@ if __name__ == "__main__":
     print("Running Tournament: SmartWorm vs SmartWorm")
     print("="*60)
     tournament = Tournament(worm_agents, num_players=2)
-    tournament.run_random_matchups(num_games=5, verbose=False, show_progress=True, progress_interval=2.0)
+    tournament.run_random_matchups(num_games=5, verbose=True, show_progress=True, progress_interval=2.0)
     tournament.print_results()
